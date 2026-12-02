@@ -1,0 +1,11 @@
+// Experimental Scoring 2.0, prototype A. No network calls.
+// All output metrics are fictional. Fallback attributes are proxies, not verified career statistics.
+const scoringV2=(()=>{
+const clamp=(x,l=0,h=100)=>Math.max(l,Math.min(h,x)),avg=a=>a.reduce((s,v)=>s+v,0)/Math.max(1,a.length);
+function fallback(a){let s=a.scores,dir=String(a.id).startsWith('d'),best=Math.max(...s),mean=avg(s),awarded=a.tags?.includes('oscar'),nominated=a.tags?.includes('nominee');return {source:'curated proxy',star:clamp((s[0]-55)*2.1),commercial:clamp((s[0]-55)*1.9),acclaim:clamp((mean-55)*2+(awarded?8:nominated?4:0)),appeal:clamp(((dir?s[0]:s[4])-55)*2),consistency:clamp((best-55)*1.8),award:awarded?94:nominated?82:clamp((mean-55)*1.65),roles:s.map(v=>clamp((v-55)*2.2)),genreFit:Object.fromEntries(['action','comedy','crime','drama','fantasy','horror','romance','scifi','thriller','western'].map(g=>[g,a.genres.includes(g)?90:25]))}}
+function rating(a,i,g){let p=a.profileV2||fallback(a),role=p.roles[i===5?0:i],fit=p.genreFit[g]??25;return clamp(.68*role+.32*fit)}
+function outcome(cast,g,chem=0){let p=cast.map(a=>a.profileV2||fallback(a)),roles=cast.map((a,i)=>p[i].roles[i===5?0:i]),fits=p.map(a=>a.genreFit[g]??25),q=avg(roles),fit=avg(fits),c=clamp(chem,0,4),lead=(p[0].star*.55+p[1].star*.25+p[5].star*.20),commercial=avg(p.map(a=>a.commercial)),acclaim=avg(p.map(a=>a.acclaim)),appeal=avg(p.map(a=>a.appeal)),award=avg(p.map(a=>a.award)),consistency=avg(p.map(a=>a.consistency)),scale=({action:1.18,scifi:1.22,fantasy:1.14,comedy:.85,romance:.68,drama:.65,crime:.82,thriller:.9,horror:.68,western:.55})[g]||1;
+let market=clamp(.43*lead+.23*commercial+.19*q+.15*fit+c),crit=clamp(Math.round(.38*acclaim+.30*q+.20*fit+.12*consistency+c*1.5)),aud=clamp(Math.round(.38*appeal+.27*q+.24*fit+.11*lead+c*1.5)),awardPower=clamp(.40*acclaim+.25*award+.22*q+.13*fit+c);
+let gross=Math.round(Math.max(1,1550*scale*Math.pow(market/100,5.2)*(.45+.55*aud/100))),budget=Math.round((12+lead*.75+commercial*.22)*scale),profit=Math.round(gross*.5-budget*1.45),wins=[77,83,88,94,98].filter(t=>awardPower>=t).length,perfect=gross>=1000&&crit>=100&&aud>=100&&wins===5,score=clamp(.30*crit+.30*aud+.25*clamp(gross/10)+.15*wins*20);
+return {score,gross,budget,profit,critics:crit,audience:aud,wins,perfect,market,awardPower,genreFit:fit,roleQuality:q}}
+return {fallback,rating,outcome}})();
