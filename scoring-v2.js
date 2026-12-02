@@ -16,7 +16,7 @@ const genreIds={28:'action',35:'comedy',80:'crime',18:'drama',14:'fantasy',27:'h
 function liveProfile(a,credits,details=[]){
  const base=fallback(a),dir=String(a.id).startsWith('d'),list=dir?credits.crew||[]:credits.cast||[];
  const films=[...new Map(list.filter(f=>eligibleChemCredit(f,dir)&&(+f.release_date.slice(0,4)>=a.era)&&(+f.release_date.slice(0,4)<a.era+10)&&(!f.character||f.character.trim().toLowerCase()!==a.name.toLowerCase())).map(f=>[f.id,f])).values()];
- const rated=films.filter(f=>Number.isFinite(f.vote_average)&&f.vote_average>0&&f.vote_count>=20);if(!rated.length)return {...base,source:'curated fallback',evidence:{eligible:films.length,rated:0,revenue:0}};
+ const rated=films.filter(f=>Number.isFinite(f.vote_average)&&f.vote_average>0&&f.vote_count>=20);if(!rated.length)return {...base,source:'curated fallback',confidence:{career:'low',revenue:'low'},evidence:{eligible:films.length,rated:0,revenue:0}};
  const weight=f=>Math.min(3,Math.max(1,Math.log10(1+f.vote_count)/2));
  const weighted=(fs,fn)=>fs.reduce((n,f)=>n+weight(f)*fn(f),0)/Math.max(1,fs.reduce((n,f)=>n+weight(f),0));
  const quality=f=>clamp(( (f.vote_average*f.vote_count+6.3*80)/(f.vote_count+80)-3)*100/5.5);
@@ -24,12 +24,12 @@ function liveProfile(a,credits,details=[]){
  const prominence=f=>dir?1:Math.exp(-Math.max(0,Number.isFinite(f.order)?f.order:12)/9);
  const blend=(v,prior,n,k=4)=>clamp((v*n+prior*k)/(n+k));
  const reception=weighted(rated,quality),visibility=weighted(rated,reach),lead=weighted(rated,f=>prominence(f)*100);
- const audience=blend(reception,base.appeal,rated.length),star=blend(.68*visibility+.32*lead,base.star,rated.length);
+ const audience=blend(.75*reception+.25*visibility,base.appeal,rated.length),star=blend(dir?.85*visibility+.15*reception:.68*visibility+.32*lead,base.star,rated.length);
  const eligibleIds=new Set(films.map(f=>f.id));const revenues=details.filter(f=>eligibleIds.has(f.id)&&Number.isFinite(f.revenue)&&f.revenue>0);
  const commercial=blend(revenues.length?avg(revenues.map(f=>clamp((Math.log10(f.revenue)-5)*25))):visibility,base.commercial,revenues.length||rated.length,revenues.length?3:7);
  const variance=weighted(rated,f=>(quality(f)-reception)**2),consistency=blend(clamp(reception+15-Math.sqrt(variance)),base.consistency,rated.length);
  const acclaim=blend(reception,base.acclaim,rated.length,6); // proxy, not critic data
- const award=blend(acclaim,base.award,rated.length,12); // curated award tags remain prior
+ const award=blend(acclaim,Number.isFinite(a.awardDecadeRating)?a.awardDecadeRating:clamp(20+(avg(a.scores)-55)*1.65),rated.length,12); // undated award tags excluded
  const roleEvidence=dir?[.55*reception+.30*visibility+.15*consistency]:[
  weighted(rated,f=>.60*prominence(f)*100+.25*quality(f)+.15*reach(f)),
  weighted(rated,f=>.40*prominence(f)*100+.45*quality(f)+.15*reach(f)),
@@ -38,8 +38,8 @@ function liveProfile(a,credits,details=[]){
  base.roles[4] // scene stealing is not measured by credits
  ];
  const roles=roleEvidence.map((v,i)=>blend(v,base.roles[i],rated.length,6));
- const genreFit={};for(const g of Object.keys(base.genreFit)){let subset=rated.filter(f=>(f.genre_ids||f.genres?.map(x=>x.id)||[]).some(id=>genreIds[id]===g));let experience=1-Math.exp(-subset.length/3);let strength=subset.length?weighted(subset,quality):0;let measured=clamp(15+experience*(55+.30*strength));genreFit[g]=Math.round(blend(measured,base.genreFit[g],rated.length,3))}
- return {source:'TMDB-derived proxies',star,commercial,acclaim,appeal:audience,consistency,award,roles,genreFit,evidence:{eligible:films.length,rated:rated.length,revenue:revenues.length}};
+ const genreFit={};for(const g of Object.keys(base.genreFit)){let subset=rated.filter(f=>(f.genre_ids||f.genres?.map(x=>x.id)||[]).some(id=>genreIds[id]===g));let experience=1-Math.exp(-subset.length/3);let strength=subset.length?weighted(subset,quality):0;let specialization=subset.length/rated.length;let impact=subset.length?weighted(subset,f=>prominence(f)*100):0;let measured=clamp(15+experience*(25+.30*strength+.20*impact)+25*Math.sqrt(specialization));genreFit[g]=Math.round(blend(measured,base.genreFit[g],rated.length,3))}
+ return {source:'TMDB-derived proxies',star,commercial,acclaim,appeal:audience,consistency,award,roles,genreFit,confidence:{career:rated.length>=10?'high':rated.length>=4?'medium':'low',revenue:revenues.length>=4?'high':revenues.length>=2?'medium':'low'},evidence:{eligible:films.length,rated:rated.length,revenue:revenues.length}};
 }
 
 return {fallback,rating,outcome,liveProfile}})();
