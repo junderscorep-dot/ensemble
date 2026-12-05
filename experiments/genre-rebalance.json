@@ -1,0 +1,207 @@
+{
+  "seed": 20261204,
+  "gamesPerGenreUniversePerVersion": 1000,
+  "limitations": "Curated fallback profiles, approximate strategies, no live API calls",
+  "results": [
+    {
+      "universe": "legends",
+      "genre": "action",
+      "before": 87.94,
+      "after": 91.56,
+      "randomBefore": 84.45,
+      "randomAfter": 88.83,
+      "strategicBefore": 92.4,
+      "strategicAfter": 94.65
+    },
+    {
+      "universe": "legends",
+      "genre": "comedy",
+      "before": 89.41,
+      "after": 91.6,
+      "randomBefore": 85.76,
+      "randomAfter": 89.03,
+      "strategicBefore": 93.93,
+      "strategicAfter": 94.61
+    },
+    {
+      "universe": "legends",
+      "genre": "crime",
+      "before": 86.05,
+      "after": 91.39,
+      "randomBefore": 82.05,
+      "randomAfter": 88.66,
+      "strategicBefore": 91.33,
+      "strategicAfter": 94.59
+    },
+    {
+      "universe": "legends",
+      "genre": "drama",
+      "before": 92.77,
+      "after": 93.85,
+      "randomBefore": 89.72,
+      "randomAfter": 91.58,
+      "strategicBefore": 96.54,
+      "strategicAfter": 96.65
+    },
+    {
+      "universe": "legends",
+      "genre": "fantasy",
+      "before": 84.53,
+      "after": 89.16,
+      "randomBefore": 81.08,
+      "randomAfter": 86.25,
+      "strategicBefore": 88.78,
+      "strategicAfter": 92.43
+    },
+    {
+      "universe": "legends",
+      "genre": "horror",
+      "before": 84.99,
+      "after": 89.61,
+      "randomBefore": 81.12,
+      "randomAfter": 86.36,
+      "strategicBefore": 89.92,
+      "strategicAfter": 93.32
+    },
+    {
+      "universe": "legends",
+      "genre": "romance",
+      "before": 87.27,
+      "after": 91.94,
+      "randomBefore": 83.46,
+      "randomAfter": 89.7,
+      "strategicBefore": 92.02,
+      "strategicAfter": 94.8
+    },
+    {
+      "universe": "legends",
+      "genre": "scifi",
+      "before": 84.98,
+      "after": 90.15,
+      "randomBefore": 81.66,
+      "randomAfter": 87.23,
+      "strategicBefore": 89.52,
+      "strategicAfter": 93.3
+    },
+    {
+      "universe": "legends",
+      "genre": "thriller",
+      "before": 87.74,
+      "after": 91.6,
+      "randomBefore": 83.12,
+      "randomAfter": 88.47,
+      "strategicBefore": 93.24,
+      "strategicAfter": 95.08
+    },
+    {
+      "universe": "legends",
+      "genre": "western",
+      "before": 81.95,
+      "after": 90.54,
+      "randomBefore": 77.86,
+      "randomAfter": 87.8,
+      "strategicBefore": 86.38,
+      "strategicAfter": 93.38
+    },
+    {
+      "universe": "cinematic",
+      "genre": "action",
+      "before": 77.22,
+      "after": 81.72,
+      "randomBefore": 70.58,
+      "randomAfter": 76.19,
+      "strategicBefore": 84.87,
+      "strategicAfter": 88.05
+    },
+    {
+      "universe": "cinematic",
+      "genre": "comedy",
+      "before": 75.96,
+      "after": 80.46,
+      "randomBefore": 69.9,
+      "randomAfter": 75.14,
+      "strategicBefore": 83.92,
+      "strategicAfter": 87.05
+    },
+    {
+      "universe": "cinematic",
+      "genre": "crime",
+      "before": 75.54,
+      "after": 82.21,
+      "randomBefore": 69.47,
+      "randomAfter": 76.95,
+      "strategicBefore": 83.57,
+      "strategicAfter": 88.48
+    },
+    {
+      "universe": "cinematic",
+      "genre": "drama",
+      "before": 79.93,
+      "after": 83.45,
+      "randomBefore": 74.25,
+      "randomAfter": 78.71,
+      "strategicBefore": 87.58,
+      "strategicAfter": 89.21
+    },
+    {
+      "universe": "cinematic",
+      "genre": "fantasy",
+      "before": 71.67,
+      "after": 77.99,
+      "randomBefore": 66.2,
+      "randomAfter": 72.7,
+      "strategicBefore": 78.74,
+      "strategicAfter": 84.14
+    },
+    {
+      "universe": "cinematic",
+      "genre": "horror",
+      "before": 73.13,
+      "after": 78.66,
+      "randomBefore": 68.17,
+      "randomAfter": 73.66,
+      "strategicBefore": 80.21,
+      "strategicAfter": 85.4
+    },
+    {
+      "universe": "cinematic",
+      "genre": "romance",
+      "before": 77.25,
+      "after": 81.68,
+      "randomBefore": 72.31,
+      "randomAfter": 76.9,
+      "strategicBefore": 84.13,
+      "strategicAfter": 88.03
+    },
+    {
+      "universe": "cinematic",
+      "genre": "scifi",
+      "before": 73.67,
+      "after": 79.8,
+      "randomBefore": 68.56,
+      "randomAfter": 74.96,
+      "strategicBefore": 80.28,
+      "strategicAfter": 85.6
+    },
+    {
+      "universe": "cinematic",
+      "genre": "thriller",
+      "before": 78.99,
+      "after": 82.53,
+      "randomBefore": 73.88,
+      "randomAfter": 77.6,
+      "strategicBefore": 85.76,
+      "strategicAfter": 88.71
+    },
+    {
+      "universe": "cinematic",
+      "genre": "western",
+      "before": 69.31,
+      "after": 78.39,
+      "randomBefore": 64.48,
+      "randomAfter": 72.98,
+      "strategicBefore": 75.95,
+      "strategicAfter": 85.45
+    }
+  ]
+}
